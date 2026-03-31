@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwipeFlow Photos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Photo Triage App MVP</p>
+          <h1>사진을 슥 넘기며 정리하고, 바로 앨범으로 보낸다.</h1>
+          <p class="hero-text">
+            여행 사진, 스크린샷, 중복 컷이 뒤섞여 있어도 카드 스와이프로 빠르게
+            남길지, 검토할지, 앨범에 넣을지 결정하는 컨셉입니다.
+          </p>
+          <div class="hero-actions">
+            <button class="primary-btn" id="resetButton">데모 다시 보기</button>
+            <div class="kbd-hint">← 보관 · ↓ 검토 · → 앨범</div>
+          </div>
+        </div>
+        <section class="viability-card">
+          <p class="mini-title">사업성 판단</p>
+          <ul class="viability-list">
+            <li>문제는 분명함: 사진은 쌓이는데 정리는 귀찮고 느립니다.</li>
+            <li>초기 타깃은 아이/여행 사진이 많은 iPhone 헤비유저가 적합합니다.</li>
+            <li>유료화는 AI 추천 앨범, 가족 공유, 대용량 정리 리포트가 유망합니다.</li>
+            <li>핵심은 저장공간보다 "추억을 빠르게 남기는 경험"에 있습니다.</li>
+          </ul>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="swipe-stage">
+          <div class="stage-header">
+            <div>
+              <p class="mini-title">Swipe Desk</p>
+              <h2 id="queueTitle">오늘 정리할 사진 8장</h2>
+            </div>
+            <div class="header-actions">
+              <div class="queue-chip" id="progressChip">0 / 8 완료</div>
+              <button class="ghost-btn small" id="undoButton" type="button">되돌리기</button>
+            </div>
+          </div>
+
+          <section class="insight-strip" id="insightStrip">
+            <div>
+              <p class="mini-title">Smart Suggestion</p>
+              <strong id="suggestionTitle">이번 사진은 여행 앨범으로 갈 가능성이 높아요.</strong>
+            </div>
+            <p id="suggestionText">메타 정보와 현재 배치를 기준으로 추천 흐름을 보여줍니다.</p>
+          </section>
+
+          <div class="deck-wrap">
+            <div class="decision-lane lane-left">KEEP</div>
+            <div class="decision-lane lane-bottom">REVIEW</div>
+            <div class="decision-lane lane-right">ALBUM</div>
+            <div class="deck" id="deck"></div>
+          </div>
+
+          <div class="album-picker">
+            <span>앨범 지정</span>
+            <div class="album-options" id="albumOptions"></div>
+          </div>
+
+          <div class="controls">
+            <button class="ghost-btn" data-action="keep">왼쪽으로 보관</button>
+            <button class="ghost-btn" data-action="review">아래로 검토</button>
+            <button class="ghost-btn accent" data-action="album">오른쪽으로 앨범</button>
+          </div>
+
+          <section class="session-summary" id="sessionSummary">
+            <div>
+              <p class="mini-title">Session Summary</p>
+              <h3 id="summaryTitle">아직 정리 중이에요</h3>
+            </div>
+            <p id="summaryText">스와이프가 쌓이면 여기서 세션 가치와 다음 액션을 보여줍니다.</p>
+          </section>
+        </section>
+
+        <aside class="side-panel">
+          <section class="panel-card">
+            <div class="panel-heading">
+              <p class="mini-title">정리 현황</p>
+              <h3>한 번의 세션으로 끝내기</h3>
+            </div>
+            <div class="stats-grid" id="statsGrid"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-heading">
+              <p class="mini-title">앨범 상태</p>
+              <h3>지금 어디로 들어갔는지</h3>
+            </div>
+            <div class="album-list" id="albumList"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-heading">
+              <p class="mini-title">최근 판단</p>
+              <h3>방금 어떻게 넘겼는지</h3>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+
+          <section class="panel-card strategy-card">
+            <div class="panel-heading">
+              <p class="mini-title">디벨롭 방향</p>
+              <h3>MVP 이후 바로 붙일 기능</h3>
+            </div>
+            <ol class="next-steps">
+              <li>온디바이스 중복 감지와 베스트샷 추천</li>
+              <li>월별 리셋 세션과 가족/커플 공동 앨범 큐</li>
+              <li>카카오톡/인스타 공유 전용 "보낼 사진만 추리기"</li>
+            </ol>
+            <div class="monetization-box">
+              <p class="mini-title">Revenue Path</p>
+              <p>무료는 기본 정리 세션, 유료는 AI 정리 리포트와 자동 앨범 제안으로 분리합니다.</p>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <template id="photoCardTemplate">
+      <article class="photo-card">
+        <div class="card-photo">
+          <div class="card-badge"></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="card-label"></p>
+            <h3 class="card-title"></h3>
+          </div>
+          <p class="card-meta"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
